@@ -1,0 +1,13 @@
+torch>=2.4.0
+torchvision>=0.19.0
+transformers>=4.51.0
+peft>=0.13.0
+bitsandbytes>=0.44.0
+accelerate>=1.0.0
+numpy>=1.26.0
+opencv-python>=4.10.0
+matplotlib>=3.9.0
+gradio>=5.0.0
+imageio-ffmpeg>=0.5.1
+yt-dlp[default]>=2026.11.23
+yt-dlp-ejs>=0.8.0
