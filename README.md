@@ -1,10 +1,24 @@
-﻿# Valorant AI Coach — Hybrid Two-Engine Multimodal VOD Analyzer (v1)
+# Valorant AI Coach — Hybrid Two-Engine Multimodal VOD Analyzer (v1)
 
 An offline, post-match AI tactical coach for **VALORANT** that scans full 30–45 minute gameplay recordings locally on a consumer GPU (`~0.25 GB` VRAM) to isolate exact win-probability collapses, then delivers video-and-audio-grounded coaching critiques at **~$0.15–$0.25 per match**.
 
-> **Demo Video:** *[Link to 90-second showcase video]*
-> **v2 Closed Alpha Waitlist:** *TBD*
+> **Demo Video:** *[Link to 90-second showcase video]*<br>
+> **v2 Closed Alpha Waitlist:** *[Link to waitlist / feedback form]*<br>
 > **Source Availability:** Core telemetry extractors, prompt pipelines, model weights, and proprietary datasets are kept private for upcoming v2 commercialization. Live technical walkthroughs of the private codebase are available upon request for engineering interviews.
+
+---
+
+## Dashboard Preview
+
+### Local 35M World Model Win-Probability Curve & Telemetry Inspector
+*Ascent / Sova full-match scan showing real-time win-probability curves $V(s_t)$, counterfactual recovery markers, annotated blunder sub-clips, and the live `$0.1875` match API cost ledger (`6` calls at `thinking=medium`).*
+
+![Valorant AI Coach Dashboard — 35M World Model Win-Probability Curve and Telemetry Inspector](assets/dashboard_overview.jpg)
+
+### Grounded Multimodal Blunder Report & High-Impact Play Recognition
+*`2,214` active 4 Hz combat steps distilled into `5` verified preventable blunders, `1` credited High-Impact Play (`213`-damage 0-armor Classic eco), and `0` false positives—grounded in 1080p HUD states, Regen Shields, cooldowns, and team voice comms.*
+
+![Valorant AI Coach Grounded Multimodal Blunder Report](assets/tactical_report.png)
 
 ---
 
@@ -38,7 +52,7 @@ flowchart LR
 
 ### Engine B — Round-Aware Multimodal Tactical Coach
 * **Targeted High-Context Inspection:** Receives only verified combat windows packaged with native 1080p pre/post HUD & killfeed crops, a 6-frame macro round storyboard (`-26s` to `+38s`), and a 7.0s 3 FPS clip with native game audio and team voice comms.
-* **3-Way Verdict Gate:** Classifies every surfaced play as a preventable **`BLUNDER`**, a credited **`HIGH_IMPACT_PLAY`** (e.g., winning a `2K` site hold, sticking a `28 HP` defuse, or converting a `0`-armor eco pick), or a filtered **`FALSE_POSITIVE`**.
+* **3-Way Verdict Gate:** Classifies every surfaced play as a preventable **`BLUNDER`**, a credited **`HIGH_IMPACT_PLAY`** (e.g., winning a `2K` site hold, sticking a `28 HP` defuse, or dealing `213` damage on a 0-armor eco), or a filtered **`FALSE_POSITIVE`**.
 * **Offline Local Fallback:** Includes a lazy-loaded `Qwen3-1.7B` 4-bit NF4 QLoRA + RPO-DPO fallback mode (`$0.00` API cost).
 
 ---
@@ -53,6 +67,7 @@ All validation matches were manually audited frame-by-frame (video + native audi
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Bind — Skye** *(Multi-match OBS VOD)* | `2,589` | **`5 / 5`** | `2` (`28 HP` defuse, `2K` hold) | `1` *(Halftime Buy Menu)* | **`0`** | `87.5%` (`7/8`) | `~$0.25` (`medium`) |
 | **Sunset — Sova** *(Unseen Map/Agent)* | `1,557` | **`5 / 5`** | `0` | **`0`** | **`0`** | **`100.0%`** (`5/5`) | **`$0.1531`** (`medium`) |
+| **Ascent — Sova** *(Unseen Map)* | `2,214` | **`5 / 5`** | `1` (`213`-dmg Classic eco) | **`0`** | **`0`** | **`100.0%`** (`6/6`) | **`$0.1875`** (`medium`) |
 | **Haven — Sova** *(Unseen Map)* | `3,039` | **`5 / 5`** | `1` (`0`-armor eco pick) | **`0`** | **`0`** | **`100.0%`** (`6/6`) | `$0.3183` (`high`) |
 
 * **Key Cost Finding:** Running at `thinking=medium` matched `thinking=high` at **9.5–10/10 grounded accuracy** while cutting API spend by ~45–50% (`~$0.03/clip`).
@@ -80,7 +95,7 @@ All validation matches were manually audited frame-by-frame (video + native audi
 
 ## Product Roadmap
 
-* **v1 — Prototype (Complete):** End-to-end Two-Engine pipeline proven across Bind, Sunset, and Haven with 9.5–10/10 grounded accuracy at ~$0.15–$0.25/match.
+* **v1 — Prototype (Complete):** End-to-end Two-Engine pipeline proven across Bind, Sunset, Ascent, and Haven with 9.5–10/10 grounded accuracy at ~$0.15–$0.25/match.
 * **v2 — Closed Alpha & Scaled Telemetry (In Progress):** Expand `HUDNet` training corpus across enemy outline colors, Regen Shields, and resolutions (`>95%` round-phase accuracy); add Half-1/Half-2 side-consistency guards; launch invite-gated Unlisted YouTube intake with 1-click tester feedback and clean-room hard-negative harvesting.
 * **v3 — Local Proprietary VLM Integration:** Fine-tune an open-weight multimodal VLM on clean-room v2 video + telemetry data to replace or supplement cloud inference for low-cost, scalable coaching.
 
