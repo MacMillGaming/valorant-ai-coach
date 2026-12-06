@@ -3,7 +3,8 @@
 An offline, post-match AI tactical coach for **VALORANT** that scans full 30–45 minute gameplay recordings locally on a consumer GPU (`~0.25 GB` VRAM) to isolate exact win-probability collapses, then delivers video-and-audio-grounded coaching critiques at **~$0.15–$0.25 per match**.
 
 > **Demo Video:** *[Link to 90-second showcase video]*<br>
-> **v2 Closed Alpha Waitlist:** *[Link to waitlist / feedback form]*<br>
+> **Live Interactive Demo:** [Try the v1 Replay (Bind & Ascent)](https://macmillgaming.github.io/valorant-ai-coach/)<br>
+> **v2 Closed Alpha Waitlist:** *TBD*<br>
 > **Source Availability:** Core telemetry extractors, prompt pipelines, model weights, and proprietary datasets are kept private for upcoming v2 commercialization. Live technical walkthroughs of the private codebase are available upon request for engineering interviews.
 
 ---
