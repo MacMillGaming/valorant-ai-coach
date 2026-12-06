@@ -1,0 +1,160 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valorant AI Coach &mdash; Interactive v1 Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --cyan:#22d3ee; --red:#f43f5e; --green:#10b981; --amber:#f59e0b; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    .wrap { max-width:1100px; margin:0 auto; padding:20px 16px 48px; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:20px; }
+    h1 { font-size:1.35rem; margin:0; }
+    .sub { color:var(--muted); font-size:0.88rem; margin:4px 0 0; }
+    select { background:var(--card); color:var(--text); border:1px solid #374151; border-radius:8px; padding:8px 12px; font-size:0.9rem; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:18px; }
+    .stat { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .stat .k { color:var(--muted); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; }
+    .stat .v { font-size:1.1rem; font-weight:700; margin-top:4px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:18px; }
+    .card h2 { font-size:1rem; margin:0 0 12px; }
+    .chart-box { position:relative; height:260px; }
+    .grid { display:grid; grid-template-columns: 1.15fr 1fr; gap:16px; align-items:start; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    video { width:100%; border-radius:10px; background:#000; border:1px solid var(--border); }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+    .tab { background:#1f2937; color:var(--text); border:1px solid #374151; border-radius:8px; padding:7px 12px; cursor:pointer; font-size:0.85rem; }
+    .tab.active { background:#0891b2; border-color:var(--cyan); font-weight:600; }
+    .pill { display:inline-block; font-size:0.78rem; padding:3px 8px; border-radius:999px; margin:0 6px 6px 0; background:#1f2937; border:1px solid #374151; }
+    .pill.red { color:#fda4af; border-color:#881337; background:#4c0519; }
+    .pill.green { color:#6ee7b7; border-color:#065f46; background:#022c22; }
+    .critique { border-left:3px solid var(--cyan); padding:10px 12px; background:#0f172a; border-radius:0 8px 8px 0; margin-top:10px; font-size:0.93rem; }
+    .hi { border-left:3px solid var(--green); }
+    .muted { color:var(--muted); font-size:0.86rem; }
+    footer { text-align:center; color:var(--muted); font-size:0.78rem; margin-top:28px; }
+    a { color:var(--cyan); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Valorant AI Tactical Coach &mdash; Interactive v1 Replay</h1>
+        <p class="sub">Local CUDA Engine A (32.28M World Model + HUDNet) &rarr; Multimodal Engine B (3 FPS Video + Voice Comms + 1080p Sheets)</p>
+      </div>
+      <select id="matchSelect"></select>
+    </header>
+
+    <div class="stats" id="statsBar"></div>
+
+    <div class="card">
+      <h2>Engine A: 35M Causal World Model Win-Probability Curve V(s_t) &amp; Counterfactual Recovery</h2>
+      <div class="chart-box"><canvas id="winChart"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2>Blunder Inspector (Video + Native Audio + Grounded Critique)</h2>
+      <div class="tabs" id="blunderTabs"></div>
+      <div class="grid">
+        <div>
+          <video id="clipPlayer" controls playsinline preload="metadata"></video>
+          <p class="muted" id="clipMeta" style="margin-top:8px;"></p>
+        </div>
+        <div id="blunderDetails"></div>
+      </div>
+    </div>
+
+    <div class="card hi" id="highImpactCard"></div>
+
+    <footer>
+      Static Replay Demo &bull; <a href="https://github.com/MacMillGaming/valorant-ai-coach">GitHub Architecture Showcase</a><br/>
+      Valorant AI Coach isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games.
+    </footer>
+  </div>
+
+  <script>
+    let DATA = null, chart = null, currentMatch = null;
+    async function init() {
+      const res = await fetch('./demo_data.json');
+      DATA = await res.json();
+      const sel = document.getElementById('matchSelect');
+      DATA.matches.forEach((m, i) => {
+        const opt = document.createElement('option');
+        opt.value = i; opt.textContent = m.label; sel.appendChild(opt);
+      });
+      sel.onchange = () => renderMatch(DATA.matches[sel.value]);
+      renderMatch(DATA.matches[0]);
+    }
+
+    function renderMatch(m) {
+      currentMatch = m;
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat"><div class="k">Match</div><div class="v">${m.map} / ${m.agent}</div></div>
+        <div class="stat"><div class="k">4 Hz Active Steps</div><div class="v">${m.steps.toLocaleString()}</div></div>
+        <div class="stat"><div class="k">API Signal Efficiency</div><div class="v" style="color:var(--green)">${m.signalRate}</div></div>
+        <div class="stat"><div class="k">Match API Cost (${m.thinking})</div><div class="v" style="color:var(--cyan)">${m.cost}</div></div>
+      `;
+
+      const ctx = document.getElementById('winChart').getContext('2d');
+      if (chart) chart.destroy();
+      const blunderPts = m.curve.winProb.map((v, i) => m.curve.blunderIndices.includes(i) ? v : null);
+      chart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: m.curve.times.map(t => t + 's'),
+          datasets: [
+            { label: 'Win Prob V(s_t) %', data: m.curve.winProb, borderColor: '#22d3ee', backgroundColor: 'rgba(34,211,238,0.1)', tension: 0.25, fill: true, pointRadius: 3 },
+            { label: 'Blunder Drop', data: blunderPts, borderColor: '#f43f5e', backgroundColor: '#f43f5e', showLine: false, pointRadius: 7 },
+            { label: 'Counterfactual Best V(s_t, a*)', data: m.curve.counterfactuals, borderColor: '#10b981', backgroundColor: '#10b981', showLine: false, pointStyle: 'triangle', pointRadius: 7 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          scales: { y: { min: 0, max: 100, ticks: { color: '#9ca3af' }, grid: { color: '#1f2937' } }, x: { ticks: { color: '#9ca3af' }, grid: { color: '#1f2937' } } },
+          plugins: { legend: { labels: { color: '#e5e7eb' } } }
+        }
+      });
+
+      const tabs = document.getElementById('blunderTabs');
+      tabs.innerHTML = '';
+      m.blunders.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'tab' + (idx === 0 ? ' active' : '');
+        btn.textContent = `Blunder #${idx + 1} (${b.timestamp})`;
+        btn.onclick = () => {
+          document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+          btn.classList.add('active');
+          renderBlunder(b);
+        };
+        tabs.appendChild(btn);
+      });
+      renderBlunder(m.blunders[0]);
+
+      document.getElementById('highImpactCard').innerHTML = `
+        <h2 style="color:var(--green)">High-Impact Play Recognized (Excluded from Blunders)</h2>
+        <div class="pill green">${m.highImpact.title}</div>
+        <div class="pill">API Cost: ${m.highImpact.cost}</div>
+        <p class="muted" style="margin:8px 0 4px;"><strong>Observed:</strong> ${m.highImpact.observed}</p>
+        <div class="critique" style="border-left-color:var(--green)"><strong>Coach Note:</strong> ${m.highImpact.note}</div>
+      `;
+    }
+
+    function renderBlunder(b) {
+      const player = document.getElementById('clipPlayer');
+      player.src = b.video;
+      player.load();
+      document.getElementById('clipMeta').textContent = `${b.meta} \u2022 API Cost: ${b.cost}`;
+      document.getElementById('blunderDetails').innerHTML = `
+        <div style="font-weight:700; margin-bottom:8px;">${b.title}</div>
+        <span class="pill red">World Model: ${b.vDrop}</span>
+        <span class="pill green">Optimal Recovery: ${b.cfRecovery}</span>
+        <p class="muted" style="margin:10px 0 6px;"><strong>Observed (Video + Audio):</strong> ${b.observed}</p>
+        <div class="critique"><strong>Engine B Grounded Critique:</strong><br/>${b.critique}</div>
+      `;
+    }
+    init();
+  </script>
+</body>
+</html>

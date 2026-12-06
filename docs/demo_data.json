@@ -1,0 +1,66 @@
+﻿{
+  "matches": [
+    {
+      "id": "ascent_sova",
+      "label": "Ascent \u2014 Sova (2,214 Steps | $0.1875)",
+      "map": "Ascent",
+      "agent": "Sova",
+      "steps": 2214,
+      "cost": "$0.1875",
+      "calls": "6 calls (~$0.0312/clip)",
+      "tokens": "48,862 in / 12,921 think / 2,396 out",
+      "thinking": "medium",
+      "signalRate": "100% (0 False Positives)",
+      "highImpact": {
+        "title": "Ascent (Sova Defense) | Score 0-1 | 5v5 | 1K Eco | 1536.1s",
+        "cost": "$0.0315",
+        "observed": "In A Tree during a 0-1 eco round with Classic and no armor, Sova's Killjoy dies outside A Garden to KAY/O's Vandal, after which Sova kills KAY/O (121 dmg) and deals 50 dmg to Jett and 42 dmg to Omen before falling.",
+        "note": "Huge eco value: with just a Classic and no armor against Vandals, you secured a clean kill onto KAY/O and dealt 213 total damage across three attackers, heavily softening the A push. Micro-tip: once dropped to 16 HP, tuck behind A Tree cover or chip with Shock Bolt (Q)."
+      },
+      "curve": {
+        "times": [1500, 1750, 2000, 2240, 2273, 2460, 2493, 2640, 2672, 2980, 3005, 3360, 3395],
+        "winProb": [62, 55, 78, 47.8, 23.8, 84.3, 36.2, 44.8, 9.9, 86.0, 55.0, 31.0, 6.0],
+        "blunderIndices": [4, 6, 8],
+        "counterfactuals": [null, null, null, null, 52.3, null, 88.8, null, 50.8, null, 95.0, null, 36.0]
+      },
+      "blunders": [
+        {
+          "id": "b1",
+          "title": "Blunder #1: Ascent Sova \u2022 Score 5-3 (DEF | 2v3 | 89 HP / 27 Armor \u2192 DEAD)",
+          "timestamp": "2273.20s",
+          "video": "clips/ascent_b1.mp4",
+          "vDrop": "47.8% \u2192 23.8% (-24.0% \u0394V)",
+          "cfRecovery": "52.3% (+28.5%)",
+          "cost": "$0.0317",
+          "meta": "Vandal \u2022 E=6s CD \u2022 Tradeable Spacing (dist=0.19)",
+          "observed": "On Ascent Defense (5-3) at A Site in a 2v3 retake with teammate Omen nearby, Sova waits behind cover for a smoke to fade, then dry-peeks A Main with a Vandal and gets headshot by Jett (160 dmg).",
+          "critique": "Dry-peeking A Main the instant the smoke fades gave Jett a clean 1v1 angle while your Recon Bolt (E) only had ~3 seconds left on cooldown and C/Q utility was already spent. Hold your off-angle behind cover for 3 more seconds so you can Recon A Main or play a synchronized crossfire off your alive Omen's contact."
+        },
+        {
+          "id": "b2",
+          "title": "Blunder #2: Ascent Sova \u2022 Score 6-4 (DEF | 4v2 | 84 HP / 17 Regen \u2192 DEAD)",
+          "timestamp": "2492.80s",
+          "video": "clips/ascent_b2.mp4",
+          "vDrop": "84.3% \u2192 36.2% (-48.1% \u0394V)",
+          "cfRecovery": "88.8% (+52.6%)",
+          "cost": "$0.0338",
+          "meta": "Vandal (14/33) \u2022 17 Regen Shield \u2022 Tradeable Spacing (dist=0.22)",
+          "observed": "On Ascent Defense (6-4, 4v2) at A Rafters, Sova drops off Rafters while an ally defuses and teammates call Hell and Main, deals 140 dmg to Jett in A Hell before dying to Jett's Bladestorm knives.",
+          "critique": "With a 4v2 man advantage and an ally already defusing the Spike, dropping off A Rafters into A Hell's close-range angle with 14 bullets and all utility unavailable surrenders your high-ground crossfire for a preventable 0-for-1 death. Hold your elevated angle on A Rafters overlooking the defuser and A Main."
+        },
+        {
+          "id": "b3",
+          "title": "Blunder #3: Ascent Sova \u2022 Score 7-5 (ATK | 4v5 | 78 HP / 0 Armor \u2192 DEAD)",
+          "timestamp": "2672.13s",
+          "video": "clips/ascent_b3.mp4",
+          "vDrop": "44.8% \u2192 9.9% (-34.9% \u0394V)",
+          "cfRecovery": "50.8% (+40.9%)",
+          "cost": "$0.0344",
+          "meta": "Ghost \u2022 Q=1 Ready \u2022 Voice Comm Grounded",
+          "observed": "On Ascent Attack (7-5, 4v5) in Mid Cubby to A Tree, Sova fires a Recon Bolt out of smoke scanning Jett in A Main while a teammate calls 'He's playing front', then steps wide into the open A Tree archway with a Ghost (78 HP, 0 Armor) and dies.",
+          "critique": "With 78 HP and no armor in a 4v5, stepping wide into the middle of the A Tree archway against an already-aimed Ghost angle is a preventable 0-for-1 death. Once your Recon Bolt revealed Jett at A Main, stay behind cover and use your ready Shock Bolt (Q) to chip or displace her, or coordinate a tight double-swing with your alive teammate Jett in A Tree."
+        }
+      ]
+    }
+  ]
+}
