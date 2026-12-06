@@ -30,8 +30,12 @@
     .pill { display:inline-block; font-size:0.78rem; padding:3px 8px; border-radius:999px; margin:0 6px 6px 0; background:#1f2937; border:1px solid #374151; }
     .pill.red { color:#fda4af; border-color:#881337; background:#4c0519; }
     .pill.green { color:#6ee7b7; border-color:#065f46; background:#022c22; }
+    .pill.amber { color:#fcd34d; border-color:#92400e; background:#451a03; }
     .critique { border-left:3px solid var(--cyan); padding:10px 12px; background:#0f172a; border-radius:0 8px 8px 0; margin-top:10px; font-size:0.93rem; }
     .hi { border-left:3px solid var(--green); }
+    .hi-item { padding-top:12px; margin-top:12px; border-top:1px solid var(--border); }
+    .hi-item:first-of-type { padding-top:0; margin-top:0; border-top:none; }
+    .gate { border-left:3px solid var(--amber); background:#1c1917; font-size:0.88rem; }
     .muted { color:var(--muted); font-size:0.86rem; }
     footer { text-align:center; color:var(--muted); font-size:0.78rem; margin-top:28px; }
     a { color:var(--cyan); }
@@ -67,6 +71,7 @@
     </div>
 
     <div class="card hi" id="highImpactCard"></div>
+    <div class="card gate" id="filteredCard" style="display:none;"></div>
 
     <footer>
       Static Replay Demo &bull; <a href="https://github.com/MacMillGaming/valorant-ai-coach">GitHub Architecture Showcase</a><br/>
@@ -75,7 +80,7 @@
   </div>
 
   <script>
-    let DATA = null, chart = null, currentMatch = null;
+    let DATA = null, chart = null;
     async function init() {
       const res = await fetch('./demo_data.json');
       DATA = await res.json();
@@ -89,7 +94,6 @@
     }
 
     function renderMatch(m) {
-      currentMatch = m;
       document.getElementById('statsBar').innerHTML = `
         <div class="stat"><div class="k">Match</div><div class="v">${m.map} / ${m.agent}</div></div>
         <div class="stat"><div class="k">4 Hz Active Steps</div><div class="v">${m.steps.toLocaleString()}</div></div>
@@ -132,13 +136,26 @@
       });
       renderBlunder(m.blunders[0]);
 
+      const hiList = m.highImpacts || [];
       document.getElementById('highImpactCard').innerHTML = `
-        <h2 style="color:var(--green)">High-Impact Play Recognized (Excluded from Blunders)</h2>
-        <div class="pill green">${m.highImpact.title}</div>
-        <div class="pill">API Cost: ${m.highImpact.cost}</div>
-        <p class="muted" style="margin:8px 0 4px;"><strong>Observed:</strong> ${m.highImpact.observed}</p>
-        <div class="critique" style="border-left-color:var(--green)"><strong>Coach Note:</strong> ${m.highImpact.note}</div>
+        <h2 style="color:var(--green)">High-Impact Plays Recognized (${hiList.length} Excluded from Blunders)</h2>
+        ${hiList.map(h => `
+          <div class="hi-item">
+            <div class="pill green">${h.title}</div>
+            <div class="pill">API Cost: ${h.cost}</div>
+            <p class="muted" style="margin:8px 0 4px;"><strong>Observed:</strong> ${h.observed}</p>
+            <div class="critique" style="border-left-color:var(--green)"><strong>Coach Note:</strong> ${h.note}</div>
+          </div>
+        `).join('')}
       `;
+
+      const gateEl = document.getElementById('filteredCard');
+      if (m.filteredOut) {
+        gateEl.style.display = 'block';
+        gateEl.innerHTML = `<span class="pill amber">Verification Gate Filtered Out</span> ${m.filteredOut}`;
+      } else {
+        gateEl.style.display = 'none';
+      }
     }
 
     function renderBlunder(b) {

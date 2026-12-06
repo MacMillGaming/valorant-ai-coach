@@ -1,22 +1,116 @@
 ﻿{
   "matches": [
     {
+      "id": "bind_skye",
+      "label": "Bind \u2014 Skye (2,589 Steps | 5 Blunders + 2 High-Impact)",
+      "map": "Bind",
+      "agent": "Skye",
+      "steps": 2589,
+      "cost": "~$0.25",
+      "thinking": "medium",
+      "signalRate": "87.5% (7/8 | 1 Filtered)",
+      "filteredOut": "Round 20 @ 1261.6s: Clip captures the final 2 seconds of Round 12 post-round transitioning into Round 13 Halftime Buy Phase with the Buy Menu open and no combat.",
+      "highImpacts": [
+        {
+          "title": "Bind (Skye Defense) | Score 0-2 | 2v2 | Round: WON | 311.1s",
+          "cost": "$0.0264",
+          "observed": "On Bind Defense at A Site (0-2, 2v2), Skye stands inside Viper's Pit and a hollow smoke alongside Tejo and Viper, survives non-lethal damage down to 28 HP as Raze kills Tejo with a Judge, and immediately sticks the Spike defuse after Viper eliminates Cypher and Raze to win the round (1-2).",
+          "note": "Great composure surviving the close-range Judge damage at 28 HP and immediately hopping on the Spike defuse as soon as Viper traded Raze to lock in the 1-2 round win. With Q and E already spent and Regrowth (C) unused, sticking the defuse right away was the exact right objective call."
+        },
+        {
+          "title": "Bind (Skye Defense) | Score 1-9 | 4v5 | Kills: 2K | 1086.3s",
+          "cost": "$0.0323",
+          "observed": "On Bind Defense at A Site, Skye holds with a Phantom in a 4v5, gets hit by Fade's Prowler nearsight and Seize decay while spraying down both Raze and Clove for a 2K before being traded by Phoenix's Phantom, leaving a 3v3.",
+          "note": "Great 2K anchor hold on A Site\u2014even through Fade's Prowler nearsight and Seize decay, you stayed composed with your Phantom spray to eliminate both Raze and Clove and leave your team in a 3v3 advantage. As a small micro-tip, once your teammates called Phoenix flanking out while you were tethered on 11 bullets, tucking tighter or popping Guiding Light (E) would have helped deny his trade."
+        }
+      ],
+      "curve": {
+        "times": [120, 190, 211, 311, 465, 491, 820, 1086, 1370, 1396, 1435, 1458, 1555, 1579],
+        "winProb": [54, 66.8, 8.0, 82, 50.8, 4.0, 48, 71, 75.8, 16.0, 67.0, 7.6, 77.9, 9.8],
+        "blunderIndices": [2, 5, 9, 11, 13],
+        "counterfactuals": [null, null, 68.3, null, null, 64.9, null, null, null, 78.8, null, 72.3, null, 77.6]
+      },
+      "blunders": [
+        {
+          "id": "bind_b1",
+          "title": "Blunder #1: Bind Skye \u2022 Score 0-1 (DEF | 2v3 | 100 HP / 0 Armor \u2192 DEAD)",
+          "timestamp": "211.13s",
+          "video": "clips/bind_b1.mp4",
+          "vDrop": "66.8% \u2192 8.0% (-58.7% \u0394V)",
+          "cfRecovery": "68.3% (+60.3%)",
+          "cost": "$0.0309",
+          "meta": "Classic (0 Armor) \u2022 A Bath \u2022 Tradeable Spacing (dist=0.32)",
+          "observed": "On Bind Defense in A Bath during a 2v3 Round 2 eco retake, Skye with a Classic and 0 armor dry-peeks down the open A Bath hallway, deals 100 damage to enemy Cypher, and dies 0-for-1 to Cypher's Stinger while ally Brimstone also falls, losing the round 0-2.",
+          "critique": "With 0 armor and a Classic against Cypher's Stinger at medium-long range, wide-swinging and standing in the middle of A Bath after taking first contact left you completely exposed with no cover. After landing the initial burst, immediately tuck back behind the A Bath wall to reset and coordinate a double-peek with your ally Brimstone instead of overcommitting to a raw aim duel."
+        },
+        {
+          "id": "bind_b2",
+          "title": "Blunder #2: Bind Skye \u2022 Score 1-3 (2v4 | 100 HP / 50 Armor \u2192 DEAD)",
+          "timestamp": "491.00s",
+          "video": "clips/bind_b2.mp4",
+          "vDrop": "50.8% \u2192 4.0% (-46.8% \u0394V)",
+          "cfRecovery": "64.9% (+60.9%)",
+          "cost": "$0.0307",
+          "meta": "Knife Out + TAB Open \u2022 B Elbow \u2022 Voice Comm Grounded",
+          "observed": "At B Site (1-3, 2v4), Skye walks toward the B Elbow doorway with her knife out and the TAB scoreboard open as a teammate calls out 'Raze is still showers', getting caught and killed by Cypher's Phantom for 160 damage (0 outgoing) while Raze kills Brimstone, leading to a LOST round (1-4).",
+          "critique": "Opening the TAB scoreboard with your knife out while walking through an uncleared doorway into B Elbow gave Cypher a completely free 0-for-1 kill. Keep your weapon equipped whenever moving through contested site chokes, and check the scoreboard only when safely tucked behind cover. With Brimstone beside you on B Site and Guiding Light (E) ready, flash or hold the B Elbow angle with your gun out instead of walking out blind."
+        },
+        {
+          "id": "bind_b3",
+          "title": "Blunder #3: Bind Skye \u2022 Score 3-10 (ATK | 2v2 | 82 HP / 13 Armor \u2192 DEAD)",
+          "timestamp": "1396.13s",
+          "video": "clips/bind_b3.mp4",
+          "vDrop": "75.8% \u2192 16.0% (-59.8% \u0394V)",
+          "cfRecovery": "78.8% (+62.8%)",
+          "cost": "$0.0277",
+          "meta": "Stinger \u2022 Spike Carrier \u2022 Caught Mid-Flash @ A Teleporter",
+          "observed": "On Bind Attack at A Teleporter/A Site (3-10, 2v2), Skye exits a Clove smoke alongside Viper while carrying the Spike, pulls out Guiding Light (E) in the open on A Site, and is killed by Clove's Stinger for 0 kills, resulting in a LOST round.",
+          "critique": "In a winnable 2v2 while carrying the Spike at 40 HP, you walked out of the Clove smoke onto A Site and pulled out Guiding Light (E) in the open, getting caught mid-cast by Clove. Either pop your flash from inside the smoke before swinging, or keep your Stinger out and let your full-HP Viper take first contact so you don't drop the Spike in the open."
+        },
+        {
+          "id": "bind_b4",
+          "title": "Blunder #4: Bind Skye \u2022 Score 3-11 (ATK | 5v5 | 100 HP / 25 Regen \u2192 DEAD)",
+          "timestamp": "1458.07s",
+          "video": "clips/bind_b4.mp4",
+          "vDrop": "67.0% \u2192 7.6% (-59.4% \u0394V)",
+          "cfRecovery": "72.3% (+64.7%)",
+          "cost": "$0.0358",
+          "meta": "Stinger \u2022 25 Regen Shield \u2022 Trailblazer Caught in B Short",
+          "observed": "On Bind Attack at B Short (3-11), Skye pilots Trailblazer inside Viper's Pit fog, gets damaged and nearsighted by Fade's utility as teammates call a B main teleporter push, and dies with the Spike to Raze's Bulldog for 0 outgoing damage.",
+          "critique": "Piloting Trailblazer while carrying the Spike in an exposed B Short spot directly in front of the B Teleporter left you stationary and trapped when Raze stepped out and nearsighted you. Before dogging, drop the Spike or tuck behind safe B Short cover with Brimstone holding the TP angle so you cannot be caught mid-animation. Once nearsighted and dropped to 26 HP, immediately throw a Guiding Light (E) flash at the teleporter exit to delay Raze's push and reposition rather than dry-holding the doorway with a Stinger."
+        },
+        {
+          "id": "bind_b5",
+          "title": "Blunder #5: Bind Skye \u2022 Score 3-12 (ATK | 3v5 | 100 HP / 25 Regen \u2192 DEAD)",
+          "timestamp": "1579.07s",
+          "video": "clips/bind_b5.mp4",
+          "vDrop": "77.9% \u2192 9.8% (-68.1% \u0394V)",
+          "cfRecovery": "77.6% (+67.8%)",
+          "cost": "$0.0298",
+          "meta": "Bulldog \u2022 25 Regen Shield \u2022 Q + E Ready @ A Link",
+          "observed": "On Bind Attack (3-12, 3v5) in A Link, Skye carries the Spike with Brimstone behind/near, dry-swings wide into A Short, whiffs on a jumping enemy Raze (0 damage), and is headshotted for 156 by Fade's Phantom while Brimstone trades Raze, leading to a 3-13 round loss.",
+          "critique": "As the Spike carrier in a 3v5, you dry-swung out of A Link into an uncleared double-angle while holding both Trailblazer (Q) and Guiding Light (E). Instead of taking first contact with the Spike, use your Q dog or E flash from behind the A Link wall to clear Fade's left angle and let Brimstone swing first off your utility."
+        }
+      ]
+    },
+    {
       "id": "ascent_sova",
       "label": "Ascent \u2014 Sova (2,214 Steps | $0.1875)",
       "map": "Ascent",
       "agent": "Sova",
       "steps": 2214,
       "cost": "$0.1875",
-      "calls": "6 calls (~$0.0312/clip)",
-      "tokens": "48,862 in / 12,921 think / 2,396 out",
       "thinking": "medium",
       "signalRate": "100% (0 False Positives)",
-      "highImpact": {
-        "title": "Ascent (Sova Defense) | Score 0-1 | 5v5 | 1K Eco | 1536.1s",
-        "cost": "$0.0315",
-        "observed": "In A Tree during a 0-1 eco round with Classic and no armor, Sova's Killjoy dies outside A Garden to KAY/O's Vandal, after which Sova kills KAY/O (121 dmg) and deals 50 dmg to Jett and 42 dmg to Omen before falling.",
-        "note": "Huge eco value: with just a Classic and no armor against Vandals, you secured a clean kill onto KAY/O and dealt 213 total damage across three attackers, heavily softening the A push. Micro-tip: once dropped to 16 HP, tuck behind A Tree cover or chip with Shock Bolt (Q)."
-      },
+      "filteredOut": null,
+      "highImpacts": [
+        {
+          "title": "Ascent (Sova Defense) | Score 0-1 | 5v5 | 1K Eco | 1536.1s",
+          "cost": "$0.0315",
+          "observed": "In A Tree during a 0-1 eco round with Classic and no armor, Sova's Killjoy dies outside A Garden to KAY/O's Vandal, after which Sova kills KAY/O (121 dmg) and deals 50 dmg to Jett and 42 dmg to Omen before falling.",
+          "note": "Huge eco value: with just a Classic and no armor against Vandals, you secured a clean kill onto KAY/O and dealt 213 total damage across three attackers, heavily softening the A push. Micro-tip: once dropped to 16 HP, tuck behind A Tree cover or chip with Shock Bolt (Q)."
+        }
+      ],
       "curve": {
         "times": [1500, 1750, 2000, 2240, 2273, 2460, 2493, 2640, 2672, 2980, 3005, 3360, 3395],
         "winProb": [62, 55, 78, 47.8, 23.8, 84.3, 36.2, 44.8, 9.9, 86.0, 55.0, 31.0, 6.0],
@@ -25,7 +119,7 @@
       },
       "blunders": [
         {
-          "id": "b1",
+          "id": "ascent_b1",
           "title": "Blunder #1: Ascent Sova \u2022 Score 5-3 (DEF | 2v3 | 89 HP / 27 Armor \u2192 DEAD)",
           "timestamp": "2273.20s",
           "video": "clips/ascent_b1.mp4",
@@ -37,7 +131,7 @@
           "critique": "Dry-peeking A Main the instant the smoke fades gave Jett a clean 1v1 angle while your Recon Bolt (E) only had ~3 seconds left on cooldown and C/Q utility was already spent. Hold your off-angle behind cover for 3 more seconds so you can Recon A Main or play a synchronized crossfire off your alive Omen's contact."
         },
         {
-          "id": "b2",
+          "id": "ascent_b2",
           "title": "Blunder #2: Ascent Sova \u2022 Score 6-4 (DEF | 4v2 | 84 HP / 17 Regen \u2192 DEAD)",
           "timestamp": "2492.80s",
           "video": "clips/ascent_b2.mp4",
@@ -49,7 +143,7 @@
           "critique": "With a 4v2 man advantage and an ally already defusing the Spike, dropping off A Rafters into A Hell's close-range angle with 14 bullets and all utility unavailable surrenders your high-ground crossfire for a preventable 0-for-1 death. Hold your elevated angle on A Rafters overlooking the defuser and A Main."
         },
         {
-          "id": "b3",
+          "id": "ascent_b3",
           "title": "Blunder #3: Ascent Sova \u2022 Score 7-5 (ATK | 4v5 | 78 HP / 0 Armor \u2192 DEAD)",
           "timestamp": "2672.13s",
           "video": "clips/ascent_b3.mp4",
